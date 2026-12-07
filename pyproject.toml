@@ -1,0 +1,21 @@
+[project]
+name = "cs407-notebook"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "gymnasium==0.29.1",
+    "jupyterlab>=4,<5",
+    "numpy>=1.26,<2",
+    "sardine-rec==1.0.8",
+]
+
+[project.optional-dependencies]
+cuda = ["torch==2.10.0; sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
